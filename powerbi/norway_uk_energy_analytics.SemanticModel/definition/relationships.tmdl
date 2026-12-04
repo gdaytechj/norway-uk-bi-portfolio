@@ -1,0 +1,76 @@
+relationship 5f2532bc-3007-4ed3-af40-73755277329d
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'warehouse fact_energy_balance'.commodity_id
+	toColumn: 'warehouse dim_commodity'.commodity_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 43801c6f-8248-4ec6-9d27-3558a73b2419
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'warehouse fact_energy_balance'.country_id
+	toColumn: 'warehouse dim_country'.country_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship d199c36e-6f99-446c-b17d-c66910105d7b
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'warehouse fact_energy_balance'.date_id
+	toColumn: 'warehouse dim_date'.date_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 3f578231-4df5-4f39-a40a-055a913835c0
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'warehouse fact_external_trade'.commodity_id
+	toColumn: 'warehouse dim_commodity'.commodity_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 34d6711a-8dac-4bef-907f-ec9038d9a479
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'warehouse fact_external_trade'.partner_country_id
+	toColumn: 'warehouse dim_country'.country_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship eec21434-a9e8-4e30-8ed2-987388731fea
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'warehouse fact_external_trade'.reporter_country_id
+	toColumn: 'warehouse dim_country'.country_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship a91cd42b-3f5a-4419-b32a-6bea21895cac
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'warehouse fact_external_trade'.date_id
+	toColumn: 'warehouse dim_date'.date_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 70405c90-0552-4706-9bf0-6e60400e0f8b
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'warehouse fact_uk_energy_prices'.commodity_id
+	toColumn: 'warehouse dim_commodity'.commodity_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship ba708802-da2e-410e-a305-479799cc65d6
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'warehouse fact_uk_energy_prices'.date_id
+	toColumn: 'warehouse dim_date'.date_id
+
+	annotation PBI_IsFromSource = FS
+

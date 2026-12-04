@@ -1,0 +1,24 @@
+model Model
+	culture: en-AU
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-AU
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["warehouse dim_commodity","warehouse dim_country","warehouse dim_date","warehouse fact_energy_balance","warehouse fact_external_trade","warehouse fact_uk_energy_prices"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'warehouse dim_commodity'
+ref table 'warehouse dim_country'
+ref table 'warehouse dim_date'
+ref table 'warehouse fact_energy_balance'
+ref table 'warehouse fact_external_trade'
+ref table 'warehouse fact_uk_energy_prices'
+
+ref cultureInfo en-AU
+

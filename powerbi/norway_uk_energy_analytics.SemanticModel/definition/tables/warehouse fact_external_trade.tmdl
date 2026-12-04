@@ -1,0 +1,95 @@
+table 'warehouse fact_external_trade'
+	lineageTag: 01c3ff5d-dec2-4f45-aabc-7b404bb039ac
+
+	column trade_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 189f9ddf-9e1d-4384-a5fe-921a021de224
+		summarizeBy: sum
+		sourceColumn: trade_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_id
+		dataType: int64
+		formatString: 0
+		lineageTag: fda700d3-9c78-46da-991f-6d3e965e7dc9
+		summarizeBy: sum
+		sourceColumn: date_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column reporter_country_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 27b7f538-62be-4703-a187-520a3c5ee065
+		summarizeBy: sum
+		sourceColumn: reporter_country_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column partner_country_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3db42de6-8723-4249-8f83-d00f92ac10a5
+		summarizeBy: sum
+		sourceColumn: partner_country_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column commodity_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a5b46f1a-61e9-4187-ad05-5b5b6a1567d2
+		summarizeBy: none
+		sourceColumn: commodity_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column flow_direction
+		dataType: string
+		lineageTag: 43451a27-5bb1-4c67-943c-9cab5c3777c3
+		summarizeBy: none
+		sourceColumn: flow_direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column trade_value_nok
+		dataType: double
+		lineageTag: f7f7212a-0541-4120-aca3-bf9886ed718f
+		summarizeBy: sum
+		sourceColumn: trade_value_nok
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_weight_tonnes
+		dataType: double
+		lineageTag: 75d0d874-150c-41d8-aaeb-c28bdd190d48
+		summarizeBy: sum
+		sourceColumn: net_weight_tonnes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column source_table
+		dataType: string
+		lineageTag: 2ba34835-599c-4117-a668-30d8fd0f05a1
+		summarizeBy: none
+		sourceColumn: source_table
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'warehouse fact_external_trade' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("ep-summer-truth-bg0e8og4-pooler.c-9.eu-central-1.aws.neon.tech", "neondb"),
+				    warehouse_fact_external_trade = Source{[Schema="warehouse",Item="fact_external_trade"]}[Data]
+				in
+				    warehouse_fact_external_trade
+
+	annotation PBI_ResultType = Table
+

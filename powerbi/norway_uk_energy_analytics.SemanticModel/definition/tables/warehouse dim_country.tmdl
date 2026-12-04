@@ -1,0 +1,47 @@
+table 'warehouse dim_country'
+	lineageTag: f409a59b-6450-4572-a45c-777fcfb37aa3
+
+	column country_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d9ee615b-8366-4ff6-9740-8833dfec80bc
+		summarizeBy: none
+		sourceColumn: country_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_code
+		dataType: string
+		lineageTag: 6970e420-5b42-483a-bd78-7a86ceccf231
+		summarizeBy: none
+		sourceColumn: country_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_name
+		dataType: string
+		lineageTag: d8bf900a-5040-4174-9b77-c7bb64b283d5
+		summarizeBy: none
+		sourceColumn: country_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_code
+		dataType: string
+		lineageTag: b7a710e7-199a-4fb0-992a-3209fa68b4d8
+		summarizeBy: none
+		sourceColumn: currency_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'warehouse dim_country' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("ep-summer-truth-bg0e8og4-pooler.c-9.eu-central-1.aws.neon.tech", "neondb"),
+				    warehouse_dim_country = Source{[Schema="warehouse",Item="dim_country"]}[Data]
+				in
+				    warehouse_dim_country
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,58 @@
+table 'warehouse dim_date'
+	lineageTag: 0e6a0be5-3b02-4f94-bd0f-128cf6dd4773
+
+	column date_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 264c922c-d8c3-4738-ba11-c62c471ae1a1
+		summarizeBy: none
+		sourceColumn: date_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: d29cad72-a9a6-4a66-9030-2bb4982d92c4
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: af232918-a488-4478-a2ba-9beab576230c
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 022208fd-c0c4-4aaf-9235-974327b5ab11
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: 3b50234d-e43d-45c5-addb-993ecc1c6051
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'warehouse dim_date' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("ep-summer-truth-bg0e8og4-pooler.c-9.eu-central-1.aws.neon.tech", "neondb"),
+				    warehouse_dim_date = Source{[Schema="warehouse",Item="dim_date"]}[Data]
+				in
+				    warehouse_dim_date
+
+	annotation PBI_ResultType = Table
+

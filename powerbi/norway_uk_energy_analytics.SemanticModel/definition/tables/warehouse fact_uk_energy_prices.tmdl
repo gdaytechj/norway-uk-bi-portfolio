@@ -1,0 +1,77 @@
+table 'warehouse fact_uk_energy_prices'
+	lineageTag: c193c6eb-b741-4235-847f-27ab274d1fb1
+
+	column price_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 955645c6-b4c4-40fe-ad91-d61db8510203
+		summarizeBy: sum
+		sourceColumn: price_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bc5df262-d5db-4241-8dc0-ebbe4f93f37a
+		summarizeBy: sum
+		sourceColumn: date_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column commodity_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ea34bdf-897f-4dc7-8989-dc8287f88c82
+		summarizeBy: none
+		sourceColumn: commodity_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: f3707dd4-9f04-4119-b2f0-c5d0710d76d2
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column price_index_value
+		dataType: double
+		lineageTag: 73abfb13-6ec1-46bf-bf28-56189fcbf3f9
+		summarizeBy: sum
+		sourceColumn: price_index_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit_price_pence_kwh
+		dataType: double
+		lineageTag: caf37a92-eb9f-4b0b-91ef-ce4754257bb0
+		summarizeBy: sum
+		sourceColumn: unit_price_pence_kwh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column source_table
+		dataType: string
+		lineageTag: 295ff735-27f8-4a26-be30-6053ce00454e
+		summarizeBy: none
+		sourceColumn: source_table
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'warehouse fact_uk_energy_prices' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("ep-summer-truth-bg0e8og4-pooler.c-9.eu-central-1.aws.neon.tech", "neondb"),
+				    warehouse_fact_uk_energy_prices = Source{[Schema="warehouse",Item="fact_uk_energy_prices"]}[Data]
+				in
+				    warehouse_fact_uk_energy_prices
+
+	annotation PBI_ResultType = Table
+
