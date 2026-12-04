@@ -1,0 +1,48 @@
+table 'warehouse dim_fuel_type'
+	lineageTag: c1316fbb-0e82-4a82-8c6a-d260c02264d1
+
+	column fuel_id
+		dataType: int64
+		formatString: 0
+		lineageTag: dcd0d0ba-6954-4394-8ffa-31922649c633
+		summarizeBy: none
+		sourceColumn: fuel_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column fuel_code
+		dataType: string
+		lineageTag: 94d570d9-0a4c-46d0-931d-67fbc52b65a0
+		summarizeBy: none
+		sourceColumn: fuel_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column fuel_name
+		dataType: string
+		lineageTag: 52ddd838-36f7-4a8e-adec-1d1c43dd3a96
+		summarizeBy: none
+		sourceColumn: fuel_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_renewable
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 61ae7f1f-5fd6-4df4-b7ba-d9319cbd8b71
+		summarizeBy: none
+		sourceColumn: is_renewable
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'warehouse dim_fuel_type' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("ep-summer-truth-bg0e8og4-pooler.c-9.eu-central-1.aws.neon.tech", "neondb"),
+				    warehouse_dim_fuel_type = Source{[Schema="warehouse",Item="dim_fuel_type"]}[Data]
+				in
+				    warehouse_dim_fuel_type
+
+	annotation PBI_ResultType = Table
+

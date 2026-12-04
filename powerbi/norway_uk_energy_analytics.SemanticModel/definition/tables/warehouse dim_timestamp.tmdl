@@ -1,0 +1,88 @@
+table 'warehouse dim_timestamp'
+	lineageTag: 4ed472ee-2796-487a-8d9c-5c3ecd1cf4b2
+
+	column ts_utc
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 02696963-0301-43ea-abc0-c45654b001a3
+		summarizeBy: none
+		sourceColumn: ts_utc
+
+		variation Variation
+			isDefault
+			relationship: a9419221-1569-4258-9460-1c6ddd14734f
+			defaultHierarchy: LocalDateTable_48f5125d-530a-457f-beec-8faa5c1ae172.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_utc
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c556cd84-a3e2-4026-ada1-fd2ec96acdab
+		summarizeBy: none
+		sourceColumn: date_utc
+
+		variation Variation
+			isDefault
+			relationship: 2138b878-a16b-4f25-88dd-6e20ca9dcfb8
+			defaultHierarchy: LocalDateTable_b4b5027c-42c6-4c34-8676-81387dd541b8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 452a6635-693a-468c-bede-71261ffdfabf
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 99125f37-131c-4912-81cb-379a4c46a192
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: string
+		lineageTag: 404e7c3b-1da8-4849-b0aa-0ea954dea65d
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour_utc
+		dataType: int64
+		formatString: 0
+		lineageTag: 12078136-eec0-4b66-b11d-a4e961167783
+		summarizeBy: sum
+		sourceColumn: hour_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column settlement_period
+		dataType: int64
+		formatString: 0
+		lineageTag: 60c75d23-9775-4d50-8da2-29f5fcd9a3b9
+		summarizeBy: sum
+		sourceColumn: settlement_period
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'warehouse dim_timestamp' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("ep-summer-truth-bg0e8og4-pooler.c-9.eu-central-1.aws.neon.tech", "neondb"),
+				    warehouse_dim_timestamp = Source{[Schema="warehouse",Item="dim_timestamp"]}[Data]
+				in
+				    warehouse_dim_timestamp
+
+	annotation PBI_ResultType = Table
+

@@ -1,10 +1,10 @@
 table 'warehouse dim_country'
-	lineageTag: f409a59b-6450-4572-a45c-777fcfb37aa3
+	lineageTag: c5ffa541-404e-4503-aa13-a890a23bf773
 
 	column country_id
 		dataType: int64
 		formatString: 0
-		lineageTag: d9ee615b-8366-4ff6-9740-8833dfec80bc
+		lineageTag: 9dc798e5-7c5b-4551-bcfc-b3dd8ccbc29c
 		summarizeBy: none
 		sourceColumn: country_id
 
@@ -12,7 +12,7 @@ table 'warehouse dim_country'
 
 	column country_code
 		dataType: string
-		lineageTag: 6970e420-5b42-483a-bd78-7a86ceccf231
+		lineageTag: 4b228fba-bc12-4002-9291-5758ce483076
 		summarizeBy: none
 		sourceColumn: country_code
 
@@ -20,7 +20,7 @@ table 'warehouse dim_country'
 
 	column country_name
 		dataType: string
-		lineageTag: d8bf900a-5040-4174-9b77-c7bb64b283d5
+		lineageTag: 3f645e8c-1925-4de0-b3a4-6fe1e0b2748a
 		summarizeBy: none
 		sourceColumn: country_name
 
@@ -28,7 +28,7 @@ table 'warehouse dim_country'
 
 	column currency_code
 		dataType: string
-		lineageTag: b7a710e7-199a-4fb0-992a-3209fa68b4d8
+		lineageTag: 77b4e6f3-4d61-41ac-9a6c-32313e424537
 		summarizeBy: none
 		sourceColumn: currency_code
 

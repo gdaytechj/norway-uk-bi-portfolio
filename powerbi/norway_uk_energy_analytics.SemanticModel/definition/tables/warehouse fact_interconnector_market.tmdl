@@ -1,0 +1,92 @@
+table 'warehouse fact_interconnector_market'
+	lineageTag: 18188952-f249-47d2-909a-246cb8dacba8
+
+	column market_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a8e20b29-fe12-4b99-83d4-88a9793e4672
+		summarizeBy: sum
+		sourceColumn: market_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ts_utc
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7cca2105-131e-4363-8cdc-5647573ef735
+		summarizeBy: none
+		sourceColumn: ts_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column interconnector_code
+		dataType: string
+		lineageTag: 3bcb8019-ddc2-4760-9d64-9def2ab5d3df
+		summarizeBy: none
+		sourceColumn: interconnector_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column flow_mw
+		dataType: double
+		lineageTag: 62a036fd-312d-4e12-98e9-1b15bc3e8723
+		summarizeBy: sum
+		sourceColumn: flow_mw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gb_system_price_gbp
+		dataType: double
+		lineageTag: f91b5f9a-e818-4259-897b-c6d934fcda6f
+		summarizeBy: sum
+		sourceColumn: gb_system_price_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column no2_spot_price_eur
+		dataType: double
+		lineageTag: f24e93b9-0fe9-4d1c-83fe-cd8d067e5cae
+		summarizeBy: sum
+		sourceColumn: no2_spot_price_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column source_api
+		dataType: string
+		lineageTag: eeef6f33-a254-4d70-b59d-f0ea2ed73ace
+		summarizeBy: none
+		sourceColumn: source_api
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingested_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3ddb2f51-6211-4988-9544-c9905f287c5b
+		summarizeBy: none
+		sourceColumn: ingested_at
+
+		variation Variation
+			isDefault
+			relationship: b58caa58-f368-4015-bc7d-b7f16cdc85b0
+			defaultHierarchy: LocalDateTable_2ba5f116-3087-4004-b8c8-89359d1174ab.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'warehouse fact_interconnector_market' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("ep-summer-truth-bg0e8og4-pooler.c-9.eu-central-1.aws.neon.tech", "neondb"),
+				    warehouse_fact_interconnector_market = Source{[Schema="warehouse",Item="fact_interconnector_market"]}[Data]
+				in
+				    warehouse_fact_interconnector_market
+
+	annotation PBI_ResultType = Table
+

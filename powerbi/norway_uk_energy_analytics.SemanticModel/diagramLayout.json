@@ -10,11 +10,11 @@
       "nodes": [
         {
           "location": {
-            "x": 681.13893606209274,
-            "y": 408.37798499970427
+            "x": 0.54056941109740819,
+            "y": 0
           },
-          "nodeIndex": "warehouse dim_commodity",
-          "nodeLineageTag": "d7d24fd3-6284-4633-a3aa-d2c24274f018",
+          "nodeIndex": "warehouse dim_country",
+          "nodeLineageTag": "c5ffa541-404e-4503-aa13-a890a23bf773",
           "size": {
             "height": 176,
             "width": 234
@@ -24,10 +24,10 @@
         {
           "location": {
             "x": 50,
-            "y": 194.33244736882727
+            "y": 360.30989224639143
           },
-          "nodeIndex": "warehouse dim_country",
-          "nodeLineageTag": "f409a59b-6450-4572-a45c-777fcfb37aa3",
+          "nodeIndex": "warehouse dim_fuel_type",
+          "nodeLineageTag": "c1316fbb-0e82-4a82-8c6a-d260c02264d1",
           "size": {
             "height": 176,
             "width": 234
@@ -36,24 +36,24 @@
         },
         {
           "location": {
-            "x": 681.15217240337734,
-            "y": 138.60278585278604
+            "x": 624.09792395086606,
+            "y": 293.50217875223831
           },
-          "nodeIndex": "warehouse dim_date",
-          "nodeLineageTag": "0e6a0be5-3b02-4f94-bd0f-128cf6dd4773",
+          "nodeIndex": "warehouse dim_timestamp",
+          "nodeLineageTag": "4ed472ee-2796-487a-8d9c-5c3ecd1cf4b2",
           "size": {
-            "height": 200,
+            "height": 248,
             "width": 234
           },
           "zIndex": 0
         },
         {
           "location": {
-            "x": 394.88344635730266,
-            "y": -50
+            "x": 337.03459835665365,
+            "y": 177.59402651391565
           },
-          "nodeIndex": "warehouse fact_energy_balance",
-          "nodeLineageTag": "90192ae2-2056-4ae2-9fd4-7c931f20be63",
+          "nodeIndex": "warehouse fact_grid_generation",
+          "nodeLineageTag": "e91816db-52f5-4249-bcea-bcd007c5c238",
           "size": {
             "height": 272,
             "width": 234
@@ -62,26 +62,13 @@
         },
         {
           "location": {
-            "x": 336.99558147695063,
-            "y": 275.50466958298875
+            "x": 949.23441006607288,
+            "y": 0
           },
-          "nodeIndex": "warehouse fact_external_trade",
-          "nodeLineageTag": "01c3ff5d-dec2-4f45-aabc-7b404bb039ac",
+          "nodeIndex": "warehouse fact_interconnector_market",
+          "nodeLineageTag": "18188952-f249-47d2-909a-246cb8dacba8",
           "size": {
-            "height": 296,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 968.18018374640837,
-            "y": 284.71999462732549
-          },
-          "nodeIndex": "warehouse fact_uk_energy_prices",
-          "nodeLineageTag": "c193c6eb-b741-4235-847f-27ab274d1fb1",
-          "size": {
-            "height": 248,
+            "height": 272,
             "width": 234
           },
           "zIndex": 0

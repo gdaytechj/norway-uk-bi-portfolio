@@ -1,0 +1,92 @@
+table 'warehouse fact_grid_generation'
+	lineageTag: e91816db-52f5-4249-bcea-bcd007c5c238
+
+	column gen_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d63464c-61ed-4f77-9511-3d772dff4af9
+		summarizeBy: sum
+		sourceColumn: gen_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ts_utc
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e998e4a9-8352-4f23-951f-09f4b1651440
+		summarizeBy: none
+		sourceColumn: ts_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3898917b-8d76-4003-be83-e0ffba8cd98a
+		summarizeBy: none
+		sourceColumn: country_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column fuel_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 32427780-085f-4aa2-91f3-627652971658
+		summarizeBy: none
+		sourceColumn: fuel_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column generation_mw
+		dataType: double
+		lineageTag: 5ad45982-3afa-4f45-9159-a2818c7e5d27
+		summarizeBy: sum
+		sourceColumn: generation_mw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column share_pct
+		dataType: double
+		lineageTag: e24f94cc-8d98-4635-92dc-06e3f69cb5b4
+		summarizeBy: sum
+		sourceColumn: share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column source_api
+		dataType: string
+		lineageTag: e021306e-f6db-4bd1-bcd9-6b4c81f66917
+		summarizeBy: none
+		sourceColumn: source_api
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingested_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 10dfc07f-2d89-469f-aa4b-6cb8277005f1
+		summarizeBy: none
+		sourceColumn: ingested_at
+
+		variation Variation
+			isDefault
+			relationship: aeb509c5-cb62-49a1-b79b-d304c7e9c660
+			defaultHierarchy: LocalDateTable_6af07939-152d-406f-b146-ccb2bdccfc3b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'warehouse fact_grid_generation' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("ep-summer-truth-bg0e8og4-pooler.c-9.eu-central-1.aws.neon.tech", "neondb"),
+				    warehouse_fact_grid_generation = Source{[Schema="warehouse",Item="fact_grid_generation"]}[Data]
+				in
+				    warehouse_fact_grid_generation
+
+	annotation PBI_ResultType = Table
+
