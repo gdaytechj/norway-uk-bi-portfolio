@@ -72,11 +72,6 @@ table 'warehouse fact_grid_generation'
 		summarizeBy: none
 		sourceColumn: ingested_at
 
-		variation Variation
-			isDefault
-			relationship: aeb509c5-cb62-49a1-b79b-d304c7e9c660
-			defaultHierarchy: LocalDateTable_6af07939-152d-406f-b146-ccb2bdccfc3b.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 	partition 'warehouse fact_grid_generation' = m

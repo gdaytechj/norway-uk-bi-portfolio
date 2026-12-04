@@ -23,8 +23,8 @@
         },
         {
           "location": {
-            "x": 50,
-            "y": 360.30989224639143
+            "x": 48,
+            "y": 540.30989224639143
           },
           "nodeIndex": "warehouse dim_fuel_type",
           "nodeLineageTag": "c1316fbb-0e82-4a82-8c6a-d260c02264d1",
@@ -42,8 +42,8 @@
           "nodeIndex": "warehouse dim_timestamp",
           "nodeLineageTag": "4ed472ee-2796-487a-8d9c-5c3ecd1cf4b2",
           "size": {
-            "height": 248,
-            "width": 234
+            "height": 389,
+            "width": 309
           },
           "zIndex": 0
         },
@@ -62,13 +62,13 @@
         },
         {
           "location": {
-            "x": 949.23441006607288,
+            "x": 1070.234410066073,
             "y": 0
           },
           "nodeIndex": "warehouse fact_interconnector_market",
           "nodeLineageTag": "18188952-f249-47d2-909a-246cb8dacba8",
           "size": {
-            "height": 272,
+            "height": 487,
             "width": 234
           },
           "zIndex": 0

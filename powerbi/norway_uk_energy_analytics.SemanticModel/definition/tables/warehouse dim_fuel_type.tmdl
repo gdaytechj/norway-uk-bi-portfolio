@@ -40,9 +40,12 @@ table 'warehouse dim_fuel_type'
 		source =
 				let
 				    Source = PostgreSQL.Database("ep-summer-truth-bg0e8og4-pooler.c-9.eu-central-1.aws.neon.tech", "neondb"),
-				    warehouse_dim_fuel_type = Source{[Schema="warehouse",Item="dim_fuel_type"]}[Data]
+				    warehouse_dim_fuel_type = Source{[Schema="warehouse",Item="dim_fuel_type"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(warehouse_dim_fuel_type,{"warehouse.fact_grid_generation"})
 				in
-				    warehouse_dim_fuel_type
+				    #"Removed Columns"
 
 	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
 

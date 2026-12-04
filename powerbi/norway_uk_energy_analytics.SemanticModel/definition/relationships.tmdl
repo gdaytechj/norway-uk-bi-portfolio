@@ -1,52 +1,20 @@
-relationship a9419221-1569-4258-9460-1c6ddd14734f
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'warehouse dim_timestamp'.ts_utc
-	toColumn: LocalDateTable_48f5125d-530a-457f-beec-8faa5c1ae172.Date
+relationship 7fe9ef2b-9b2f-b189-6bd1-7af29998b8d4
+	fromColumn: 'warehouse fact_interconnector_market'.ts_utc
+	toColumn: 'warehouse dim_timestamp'.ts_utc
 
-relationship 2138b878-a16b-4f25-88dd-6e20ca9dcfb8
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'warehouse dim_timestamp'.date_utc
-	toColumn: LocalDateTable_b4b5027c-42c6-4c34-8676-81387dd541b8.Date
-
-relationship aeb509c5-cb62-49a1-b79b-d304c7e9c660
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'warehouse fact_grid_generation'.ingested_at
-	toColumn: LocalDateTable_6af07939-152d-406f-b146-ccb2bdccfc3b.Date
-
-relationship b58caa58-f368-4015-bc7d-b7f16cdc85b0
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'warehouse fact_interconnector_market'.ingested_at
-	toColumn: LocalDateTable_2ba5f116-3087-4004-b8c8-89359d1174ab.Date
-
-relationship d541cb90-fd39-41eb-9443-ea841336ff6a
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
-	fromColumn: 'warehouse fact_grid_generation'.fuel_id
-	toColumn: 'warehouse dim_fuel_type'.fuel_id
-
-	annotation PBI_IsFromSource = FS
-
-relationship 74267243-b49b-4b74-b3b1-a89dfc6e7cfa
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
+relationship 0ab77b89-f57b-c4c9-35c1-095608c633a7
 	fromColumn: 'warehouse fact_grid_generation'.ts_utc
 	toColumn: 'warehouse dim_timestamp'.ts_utc
 
-	annotation PBI_IsFromSource = FS
-
-relationship 0188b406-d8da-4e0c-84d5-3f820cf5f543
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
+relationship f12ce99b-9621-a929-9a7f-fdb988074876
 	fromColumn: 'warehouse fact_grid_generation'.country_id
 	toColumn: 'warehouse dim_country'.country_id
 
 	annotation PBI_IsFromSource = FS
 
-relationship e60d9f4a-c313-43be-ae12-f9f80ab356f9
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
-	fromColumn: 'warehouse fact_interconnector_market'.ts_utc
-	toColumn: 'warehouse dim_timestamp'.ts_utc
+relationship 07ec2578-d1e5-88e8-b585-6223f848f708
+	fromColumn: 'warehouse fact_grid_generation'.fuel_id
+	toColumn: 'warehouse dim_fuel_type'.fuel_id
 
 	annotation PBI_IsFromSource = FS
 

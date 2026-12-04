@@ -72,11 +72,6 @@ table 'warehouse fact_interconnector_market'
 		summarizeBy: none
 		sourceColumn: ingested_at
 
-		variation Variation
-			isDefault
-			relationship: b58caa58-f368-4015-bc7d-b7f16cdc85b0
-			defaultHierarchy: LocalDateTable_2ba5f116-3087-4004-b8c8-89359d1174ab.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 	partition 'warehouse fact_interconnector_market' = m
