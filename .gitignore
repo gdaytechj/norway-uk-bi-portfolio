@@ -224,3 +224,12 @@ __marimo__/
 
 data_raw/
 .env
+
+# Power BI user settings and temp files
+*.DataHistory
+*.SavedState
+
+# Raw Data Files
+*.csv
+*.xlsx
+*.zip
