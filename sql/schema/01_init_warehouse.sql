@@ -1,64 +1,63 @@
--- 1. Create Data Warehouse Layers
+-- 1. Reset empty starter tables and ensure Data Warehouse layers exist
+DROP TABLE IF EXISTS warehouse.fact_uk_energy_prices CASCADE;
+DROP TABLE IF EXISTS warehouse.fact_energy_balance CASCADE;
+DROP TABLE IF EXISTS warehouse.fact_external_trade CASCADE;
+DROP TABLE IF EXISTS warehouse.dim_commodity CASCADE;
+DROP TABLE IF EXISTS warehouse.dim_country CASCADE;
+DROP TABLE IF EXISTS warehouse.dim_date CASCADE;
+
 CREATE SCHEMA IF NOT EXISTS staging;
 CREATE SCHEMA IF NOT EXISTS warehouse;
 CREATE SCHEMA IF NOT EXISTS marts;
 
--- 2. Shared Dimension Tables
-CREATE TABLE IF NOT EXISTS warehouse.dim_date (
-    date_id SERIAL PRIMARY KEY,
+-- 2. Dimension Tables (High-Frequency UTC Telemetry)
+CREATE TABLE warehouse.dim_timestamp (
+    ts_utc TIMESTAMPTZ PRIMARY KEY,
+    date_utc DATE NOT NULL,
     year INT NOT NULL,
-    quarter INT NOT NULL CHECK (quarter BETWEEN 1 AND 4),
-    month INT NOT NULL CHECK (month BETWEEN 1 AND 12),
-    year_month VARCHAR(7) NOT NULL UNIQUE       -- e.g., '2024-01'
+    month INT NOT NULL,
+    day_of_week VARCHAR(10) NOT NULL,
+    hour_utc INT NOT NULL CHECK (hour_utc BETWEEN 0 AND 23),
+    settlement_period INT CHECK (settlement_period BETWEEN 1 AND 50)
 );
 
-CREATE TABLE IF NOT EXISTS warehouse.dim_country (
+CREATE TABLE warehouse.dim_country (
     country_id SERIAL PRIMARY KEY,
-    country_code VARCHAR(2) NOT NULL UNIQUE,    -- 'NO' or 'GB'
+    country_code VARCHAR(5) NOT NULL UNIQUE,    -- e.g., 'GB', 'NO', 'NO2' (Southern Norway)
     country_name VARCHAR(50) NOT NULL,
-    currency_code VARCHAR(3) NOT NULL           -- 'NOK' or 'GBP'
+    currency_code VARCHAR(3) NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS warehouse.dim_commodity (
-    commodity_id SERIAL PRIMARY KEY,
-    commodity_code VARCHAR(20) NOT NULL UNIQUE, -- SITC code (e.g., '33', '34', '35') or fuel code
-    commodity_name VARCHAR(150) NOT NULL,       -- e.g., 'Petroleum', 'Natural Gas', 'Electricity - Hydro'
-    category VARCHAR(50) NOT NULL               -- 'Fossil Fuel' or 'Electricity'
+CREATE TABLE warehouse.dim_fuel_type (
+    fuel_id SERIAL PRIMARY KEY,
+    fuel_code VARCHAR(30) NOT NULL UNIQUE,      -- e.g., 'WIND', 'HYDRO', 'GAS', 'NUCLEAR', 'SOLAR', 'NSL_IMPORT'
+    fuel_name VARCHAR(100) NOT NULL,
+    is_renewable BOOLEAN NOT NULL
 );
 
--- 3. Warehouse Fact Tables (Mapped to SSB & UK DESNZ/National Data Library)
--- SSB Table 08806: External Trade in Goods
-CREATE TABLE IF NOT EXISTS warehouse.fact_external_trade (
-    trade_id SERIAL PRIMARY KEY,
-    date_id INT NOT NULL REFERENCES warehouse.dim_date(date_id),
-    reporter_country_id INT NOT NULL REFERENCES warehouse.dim_country(country_id),
-    partner_country_id INT NOT NULL REFERENCES warehouse.dim_country(country_id),
-    commodity_id INT NOT NULL REFERENCES warehouse.dim_commodity(commodity_id),
-    flow_direction VARCHAR(10) NOT NULL,        -- 'EXPORT' or 'IMPORT'
-    trade_value_nok NUMERIC(16, 2),
-    net_weight_tonnes NUMERIC(14, 2),
-    source_table VARCHAR(50) DEFAULT 'SSB_08806'
-);
-
--- SSB Table 11561 & UK ECUK: Electricity Generation & Energy Flow
-CREATE TABLE IF NOT EXISTS warehouse.fact_energy_balance (
-    balance_id SERIAL PRIMARY KEY,
-    date_id INT NOT NULL REFERENCES warehouse.dim_date(date_id),
+-- 3. Fact Tables (250k+ Row Scale, Upsert-Safe)
+-- Half-hourly / Hourly Generation & Demand (UK NESO/Elexon & Norway NVE)
+CREATE TABLE warehouse.fact_grid_generation (
+    gen_id BIGSERIAL PRIMARY KEY,
+    ts_utc TIMESTAMPTZ NOT NULL REFERENCES warehouse.dim_timestamp(ts_utc),
     country_id INT NOT NULL REFERENCES warehouse.dim_country(country_id),
-    commodity_id INT NOT NULL REFERENCES warehouse.dim_commodity(commodity_id),
-    metric_type VARCHAR(50) NOT NULL,           -- 'GENERATION', 'CONSUMPTION', 'IMPORT', 'EXPORT'
-    sector VARCHAR(50) DEFAULT 'ALL',           -- 'ALL', 'DOMESTIC', 'INDUSTRIAL'
-    volume_mwh NUMERIC(14, 2) NOT NULL,         -- Standardized to Megawatt-hours (MWh)
-    source_table VARCHAR(50) NOT NULL           -- 'SSB_11561' or 'UK_ECUK'
+    fuel_id INT NOT NULL REFERENCES warehouse.dim_fuel_type(fuel_id),
+    generation_mw NUMERIC(12, 2) NOT NULL,      -- Megawatts (MW)
+    share_pct NUMERIC(6, 2),                    -- % of national generation mix
+    source_api VARCHAR(50) NOT NULL,            -- e.g., 'UK_NESO_API', 'NO_NVE_API'
+    ingested_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (ts_utc, country_id, fuel_id)
 );
 
--- UK Quarterly Domestic and Industrial Energy Prices
-CREATE TABLE IF NOT EXISTS warehouse.fact_uk_energy_prices (
-    price_id SERIAL PRIMARY KEY,
-    date_id INT NOT NULL REFERENCES warehouse.dim_date(date_id),
-    commodity_id INT NOT NULL REFERENCES warehouse.dim_commodity(commodity_id),
-    sector VARCHAR(30) NOT NULL,                -- 'DOMESTIC' or 'INDUSTRIAL'
-    price_index_value NUMERIC(10, 2) NOT NULL,
-    unit_price_pence_kwh NUMERIC(10, 4),
-    source_table VARCHAR(50) DEFAULT 'UK_ENERGY_PRICES'
+-- Cross-Border North Sea Link Flows & Wholesale Prices (NO2 <-> GB)
+CREATE TABLE warehouse.fact_interconnector_market (
+    market_id BIGSERIAL PRIMARY KEY,
+    ts_utc TIMESTAMPTZ NOT NULL REFERENCES warehouse.dim_timestamp(ts_utc),
+    interconnector_code VARCHAR(20) NOT NULL,   -- 'NSL' (North Sea Link)
+    flow_mw NUMERIC(12, 2) NOT NULL,            -- Positive = Import to GB from NO, Negative = Export to NO
+    gb_system_price_gbp NUMERIC(10, 2),         -- UK Wholesale System Sell/Buy Price (£/MWh)
+    no2_spot_price_eur NUMERIC(10, 2),          -- Southern Norway (NO2) Bidding Zone Price (€/MWh)
+    source_api VARCHAR(50) NOT NULL,
+    ingested_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (ts_utc, interconnector_code)
 );
