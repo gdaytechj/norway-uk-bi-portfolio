@@ -1,0 +1,136 @@
+table 'marts vw_nsl_interconnector_analytics'
+	lineageTag: 55372381-1e2d-49db-b1cb-0e1f28d65751
+
+	column ts_utc
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5bf6e72c-b39b-4f63-905e-56345713ce06
+		summarizeBy: none
+		sourceColumn: ts_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_utc
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9e2be4cf-c999-4adb-96f4-20c2166553ca
+		summarizeBy: none
+		sourceColumn: date_utc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 782e4347-01aa-43c7-a436-ea56401ecc8f
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: b87d91ac-9cf7-4f09-8b10-849e86db2058
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour_utc
+		dataType: int64
+		formatString: 0
+		lineageTag: 59f097a8-b77f-4503-8c7a-924cb4126504
+		summarizeBy: sum
+		sourceColumn: hour_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column settlement_period
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ec4d528-9f11-4eda-888b-8c964da5fc2c
+		summarizeBy: sum
+		sourceColumn: settlement_period
+
+		annotation SummarizationSetBy = Automatic
+
+	column nsl_flow_mw
+		dataType: double
+		lineageTag: ff8e1ff0-141c-4837-893c-b23e98c8e251
+		summarizeBy: sum
+		sourceColumn: nsl_flow_mw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nsl_energy_mwh
+		dataType: double
+		lineageTag: cf5045e2-4b0d-46d7-9fc3-e7bb9b307975
+		summarizeBy: sum
+		sourceColumn: nsl_energy_mwh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flow_direction
+		dataType: string
+		lineageTag: 4c028eff-874a-4002-b5a0-0b5de7cd8bd9
+		summarizeBy: none
+		sourceColumn: flow_direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column nsl_utilization_pct
+		dataType: double
+		lineageTag: 9c07be4f-4290-470a-b6fc-fd24668c9806
+		summarizeBy: sum
+		sourceColumn: nsl_utilization_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gb_system_price_gbp
+		dataType: double
+		lineageTag: 8b28c648-5cef-4e8a-85cb-6e08f76faeb2
+		summarizeBy: sum
+		sourceColumn: gb_system_price_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rolling_7d_avg_flow_mw
+		dataType: double
+		lineageTag: 98c604eb-8929-40a8-a4fe-5b3b35772f19
+		summarizeBy: sum
+		sourceColumn: rolling_7d_avg_flow_mw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column regime_avg_gb_price_gbp
+		dataType: double
+		lineageTag: deaadb90-3097-4ca1-b210-3505c8ad5051
+		summarizeBy: sum
+		sourceColumn: regime_avg_gb_price_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'marts vw_nsl_interconnector_analytics' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("ep-summer-truth-bg0e8og4-pooler.c-9.eu-central-1.aws.neon.tech", "neondb"),
+				    marts_vw_nsl_interconnector_analytics = Source{[Schema="marts",Item="vw_nsl_interconnector_analytics"]}[Data]
+				in
+				    marts_vw_nsl_interconnector_analytics
+

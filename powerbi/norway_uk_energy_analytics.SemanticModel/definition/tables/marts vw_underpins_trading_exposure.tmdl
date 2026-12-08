@@ -1,0 +1,216 @@
+table 'marts vw_underpins_trading_exposure'
+	lineageTag: b9107d06-63ae-4899-8349-c5309c2a828d
+
+	column ts_utc
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 96bef5fb-ce11-41ff-935d-e0b1b41d36e6
+		summarizeBy: none
+		sourceColumn: ts_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_utc
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cb71d824-f672-4519-bc59-b7c01fd72baf
+		summarizeBy: none
+		sourceColumn: date_utc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a9c041c-73b1-404a-bc11-94088db943ba
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 80dae0fb-c6a3-4961-b898-e7e6874097ea
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: string
+		lineageTag: 3b761f9e-ca04-47ff-bc98-81b632404176
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour_utc
+		dataType: int64
+		formatString: 0
+		lineageTag: d6886085-473a-41dc-9bca-a8080c2ab030
+		summarizeBy: sum
+		sourceColumn: hour_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column settlement_period
+		dataType: int64
+		formatString: 0
+		lineageTag: 492e53b5-4856-4d40-8deb-7388bd79cfc5
+		summarizeBy: sum
+		sourceColumn: settlement_period
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_scheduled_mw
+		dataType: double
+		lineageTag: 26c87ce2-2ce9-4410-9185-a46ead471a34
+		summarizeBy: sum
+		sourceColumn: total_scheduled_mw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_actual_mw
+		dataType: double
+		lineageTag: fb21f6f0-e77b-4929-a2e0-d5da2d8dc157
+		summarizeBy: sum
+		sourceColumn: total_actual_mw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column actual_demand_mwh
+		dataType: double
+		lineageTag: 29e710be-69b9-42fe-8012-30b6105d3665
+		summarizeBy: sum
+		sourceColumn: actual_demand_mwh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column load_imbalance_mwh
+		dataType: double
+		lineageTag: 1bc61c5d-66bd-4275-b071-95dc201e2ccb
+		summarizeBy: sum
+		sourceColumn: load_imbalance_mwh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column hedged_capacity_mw
+		dataType: double
+		lineageTag: b0797fd2-f296-4a2f-b3b2-ea5816a9a9bf
+		summarizeBy: sum
+		sourceColumn: hedged_capacity_mw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column hedged_volume_mwh
+		dataType: double
+		lineageTag: c14e58f9-cb3b-4802-9761-02f1f205eb24
+		summarizeBy: sum
+		sourceColumn: hedged_volume_mwh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column weighted_ppa_strike_gbp
+		dataType: double
+		lineageTag: 909455b7-d90a-4b39-9eff-31dc8f61a60c
+		summarizeBy: sum
+		sourceColumn: weighted_ppa_strike_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_spot_exposure_mwh
+		dataType: double
+		lineageTag: 4b8baef3-d947-47e5-b0be-5e12889ce1f7
+		summarizeBy: sum
+		sourceColumn: net_spot_exposure_mwh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column hedge_coverage_pct
+		dataType: double
+		lineageTag: 4926f1d7-0886-4701-897c-720ce26f1129
+		summarizeBy: sum
+		sourceColumn: hedge_coverage_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gb_system_price_gbp
+		dataType: double
+		lineageTag: eaec3ed0-f694-4a76-b8ef-281c9d42b97d
+		summarizeBy: sum
+		sourceColumn: gb_system_price_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column retail_revenue_gbp
+		dataType: double
+		lineageTag: 71df0758-ec4f-47dd-9fea-4821b8d11610
+		summarizeBy: sum
+		sourceColumn: retail_revenue_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ppa_hedge_cost_gbp
+		dataType: double
+		lineageTag: 77bf98bc-afcb-45b0-8b05-3ff0b3622e12
+		summarizeBy: sum
+		sourceColumn: ppa_hedge_cost_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column spot_settlement_cost_gbp
+		dataType: double
+		lineageTag: 33761814-84ee-4f03-992f-a5ae98f9b50b
+		summarizeBy: sum
+		sourceColumn: spot_settlement_cost_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_trading_margin_gbp
+		dataType: double
+		lineageTag: 366cee3e-0fc3-4a25-9bf0-18d30c70b9d8
+		summarizeBy: sum
+		sourceColumn: net_trading_margin_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'marts vw_underpins_trading_exposure' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("ep-summer-truth-bg0e8og4-pooler.c-9.eu-central-1.aws.neon.tech", "neondb"),
+				    marts_vw_underpins_trading_exposure = Source{[Schema="marts",Item="vw_underpins_trading_exposure"]}[Data]
+				in
+				    marts_vw_underpins_trading_exposure
+

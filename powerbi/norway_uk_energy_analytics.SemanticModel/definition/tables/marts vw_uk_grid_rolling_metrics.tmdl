@@ -1,0 +1,186 @@
+table 'marts vw_uk_grid_rolling_metrics'
+	lineageTag: 2c82d6e6-8063-435b-b139-31809fcbbd29
+
+	column ts_utc
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 48323549-5d4c-40f6-bd34-9ed8fcd8d0d6
+		summarizeBy: none
+		sourceColumn: ts_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_utc
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 91481675-c7da-4c57-bb35-8ae96dcbb211
+		summarizeBy: none
+		sourceColumn: date_utc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: b7e2ca9d-2a0c-4562-910d-d5b54982c76a
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: b4dde8e6-19f1-490b-8074-56fb78cae7c1
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: string
+		lineageTag: a6332a74-c5d3-4699-8876-c5ada4e6ce36
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour_utc
+		dataType: int64
+		formatString: 0
+		lineageTag: 493ba616-bd2e-48bb-87bb-38e1ff609b32
+		summarizeBy: sum
+		sourceColumn: hour_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column settlement_period
+		dataType: int64
+		formatString: 0
+		lineageTag: c8413734-916e-4960-b720-7550b9e00835
+		summarizeBy: sum
+		sourceColumn: settlement_period
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_gb_generation_mw
+		dataType: double
+		lineageTag: 068f17d9-6fd0-4da9-8184-7e38c9b4a807
+		summarizeBy: sum
+		sourceColumn: total_gb_generation_mw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column renewable_generation_mw
+		dataType: double
+		lineageTag: 6d15f2fd-8a76-423d-b805-138435a0c5e9
+		summarizeBy: sum
+		sourceColumn: renewable_generation_mw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column renewable_share_pct
+		dataType: double
+		lineageTag: b158ebba-272c-41d7-8dd5-bc35a0349e97
+		summarizeBy: sum
+		sourceColumn: renewable_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column wind_mw
+		dataType: double
+		lineageTag: 27afff9b-48a7-4434-a572-78dce8556f9d
+		summarizeBy: sum
+		sourceColumn: wind_mw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gas_mw
+		dataType: double
+		lineageTag: cb49a650-35d9-4400-ae9c-d42062ac4036
+		summarizeBy: sum
+		sourceColumn: gas_mw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nuclear_mw
+		dataType: double
+		lineageTag: 94d0e239-27eb-424a-b13a-3d92f92f9334
+		summarizeBy: sum
+		sourceColumn: nuclear_mw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nsl_flow_mw
+		dataType: double
+		lineageTag: c8af09b6-9934-4a36-beba-aee42df34b9d
+		summarizeBy: sum
+		sourceColumn: nsl_flow_mw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gb_system_price_gbp
+		dataType: double
+		lineageTag: aecd0a24-d6d3-4167-b94b-a43eb65d0040
+		summarizeBy: sum
+		sourceColumn: gb_system_price_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rolling_24h_avg_price_gbp
+		dataType: double
+		lineageTag: f2b83ab8-39fb-4099-a5b5-d03ce99de754
+		summarizeBy: sum
+		sourceColumn: rolling_24h_avg_price_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rolling_24h_price_volatility_gbp
+		dataType: double
+		lineageTag: 7481d022-d21b-4317-9410-d06acaf90381
+		summarizeBy: sum
+		sourceColumn: rolling_24h_price_volatility_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rolling_24h_renewable_pct
+		dataType: double
+		lineageTag: 11516ded-894a-4dfa-a0b5-76221a168b98
+		summarizeBy: sum
+		sourceColumn: rolling_24h_renewable_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'marts vw_uk_grid_rolling_metrics' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("ep-summer-truth-bg0e8og4-pooler.c-9.eu-central-1.aws.neon.tech", "neondb"),
+				    marts_vw_uk_grid_rolling_metrics = Source{[Schema="marts",Item="vw_uk_grid_rolling_metrics"]}[Data]
+				in
+				    marts_vw_uk_grid_rolling_metrics
+

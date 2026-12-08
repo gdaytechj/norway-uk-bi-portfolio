@@ -18,3 +18,15 @@ relationship 07ec2578-d1e5-88e8-b585-6223f848f708
 
 	annotation PBI_IsFromSource = FS
 
+relationship 037d6af3-4d6b-fe80-8f28-b32ee6628406
+	fromColumn: 'marts vw_nsl_interconnector_analytics'.ts_utc
+	toColumn: 'warehouse dim_timestamp'.ts_utc
+
+relationship d5d3af5e-1ed0-e952-7afc-f548d4f0c1ae
+	fromColumn: 'marts vw_uk_grid_rolling_metrics'.ts_utc
+	toColumn: 'warehouse dim_timestamp'.ts_utc
+
+relationship 9b8000e4-f952-8e0a-c293-be6b7a789805
+	fromColumn: 'marts vw_underpins_trading_exposure'.ts_utc
+	toColumn: 'warehouse dim_timestamp'.ts_utc
+
