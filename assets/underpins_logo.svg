@@ -1,0 +1,52 @@
+<svg xmlns="http://w3.org" viewBox="0 0 320 260" width="320" height="260">
+  <defs>
+    <!-- Brushed Anodized Titanium Metallic Gradient -->
+    <linearGradient id="titaniumFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0" />
+      <stop offset="28%" stop-color="#7C98B3" />
+      <stop offset="52%" stop-color="#475569" />
+      <stop offset="78%" stop-color="#93B4D1" />
+      <stop offset="100%" stop-color="#64748B" />
+    </linearGradient>
+
+    <!-- Subtle Metallic Edge Highlight -->
+    <linearGradient id="titaniumEdge" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="50%" stop-color="#7C98B3" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background (Remove this rect if you want a transparent background) -->
+  <rect width="320" height="260" fill="#0B1324" rx="12" />
+
+  <!-- Outer Titanium Frame Lines -->
+  <path d="M 110 34 L 102 34 L 102 104 A 58 58 0 0 0 218 104 L 218 34 L 210 34"
+        fill="none" stroke="url(#titaniumEdge)" stroke-width="3.5" stroke-linecap="square" />
+
+  <!-- Solid Filled Titanium U-Channel (Shows off the metallic sheen) -->
+  <path d="M 122 34 L 122 104 A 38 38 0 0 0 198 104 L 198 34"
+        fill="none" stroke="url(#titaniumFill)" stroke-width="22" stroke-linecap="butt" />
+
+  <!-- Inner Dark Cutout Groove for Depth -->
+  <path d="M 134 34 L 134 104 A 26 26 0 0 0 186 104 L 186 34"
+        fill="none" stroke="#0B1324" stroke-width="3" />
+
+  <!-- Crisp White Inner Line with Data Nodes (Left) & Electric Pulse (Right) -->
+  <path d="M 116 34 L 116 62 L 127 72 L 105 86 L 116 98 L 116 104 A 44 44 0 0 0 204 104 L 204 97 L 191 93 L 222 85 L 204 80 L 204 34"
+        fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="miter" stroke-linecap="square" />
+
+  <!-- Data Graph Nodes on Left Arm -->
+  <circle cx="127" cy="72" r="5" fill="#FFFFFF" />
+  <circle cx="105" cy="86" r="5" fill="#FFFFFF" />
+
+  <!-- Brand Wordmark & Subheading -->
+  <text x="160" y="205" text-anchor="middle" fill="#FFFFFF"
+        font-family="Segoe UI, Inter, Arial, sans-serif" font-weight="700" font-size="28" letter-spacing="3">
+    UNDERPINS
+  </text>
+  <text x="160" y="226" text-anchor="middle" fill="#94A3B8"
+        font-family="Segoe UI, Inter, Arial, sans-serif" font-weight="400" font-size="10.5" letter-spacing="1.8">
+    CROSS-BORDER ENERGY TRADING
+  </text>
+</svg>

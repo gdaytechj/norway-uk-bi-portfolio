@@ -1,0 +1,106 @@
+{
+  "name": "Underpins Cross-Border Energy Trading",
+  "dataColors": [
+    "#2E7D5B",
+    "#A63A33",
+    "#5C9674",
+    "#C0564B",
+    "#9BB068",
+    "#D47A5E",
+    "#D6B656",
+    "#D99B52"
+  ],
+  "background": "#0B1324",
+  "foreground": "#FFFFFF",
+  "tableAccent": "#7C98B3",
+  "good": "#2E7D5B",
+  "neutral": "#D6B656",
+  "bad": "#A63A33",
+  "maximum": "#2E7D5B",
+  "center": "#D6B656",
+  "minimum": "#A63A33",
+  "null": "#94A3B8",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "DIN",
+      "color": "#0B1324"
+    },
+    "title": {
+      "fontSize": 13,
+      "fontFace": "Segoe UI Semilight",
+      "color": "#0B1324"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semilight",
+      "color": "#0B1324"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI Light",
+      "color": "#334155"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F7FA"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#CBD5E1"
+              }
+            },
+            "radius": 6
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#0B1324"
+              }
+            },
+            "fontSize": 13
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0B1324"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#070D19"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
