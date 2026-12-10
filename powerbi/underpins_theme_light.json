@@ -1,0 +1,106 @@
+{
+  "name": "Underpins Light Mode — Ice Slate & North Sea Navy",
+  "dataColors": [
+    "#5B7C99",
+    "#94A3B8",
+    "#0B1324",
+    "#3B5984",
+    "#7C98B3",
+    "#64748B",
+    "#2B4C7E",
+    "#CBD5E1"
+  ],
+  "background": "#EFF4FA",
+  "foreground": "#0B1324",
+  "tableAccent": "#0B1324",
+  "good": "#2E7D5B",
+  "neutral": "#D6B656",
+  "bad": "#A63A33",
+  "maximum": "#2E7D5B",
+  "center": "#D6B656",
+  "minimum": "#A63A33",
+  "null": "#94A3B8",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "DIN",
+      "color": "#0B1324"
+    },
+    "title": {
+      "fontSize": 13,
+      "fontFace": "Segoe UI Semilight",
+      "color": "#0B1324"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semilight",
+      "color": "#0B1324"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI Light",
+      "color": "#475569"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#CBD5E1"
+              }
+            },
+            "radius": 6
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#0B1324"
+              }
+            },
+            "fontSize": 13
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#EFF4FA"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#E2E8F0"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

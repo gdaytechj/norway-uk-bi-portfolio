@@ -1,16 +1,16 @@
 {
-  "name": "Underpins Cross-Border Energy Trading",
+  "name": "Underpins Dark Mode — North Sea Navy & Titanium",
   "dataColors": [
-    "#2E7D5B",
-    "#A63A33",
-    "#5C9674",
-    "#C0564B",
-    "#9BB068",
-    "#D47A5E",
-    "#D6B656",
-    "#D99B52"
+    "#7C98B3",
+    "#3B5984",
+    "#CBD5E1",
+    "#4A6FA5",
+    "#64748B",
+    "#93B4D1",
+    "#2B4C7E",
+    "#1E3A5F"
   ],
-  "background": "#0B1324",
+  "background": "#060B16",
   "foreground": "#FFFFFF",
   "tableAccent": "#7C98B3",
   "good": "#2E7D5B",
@@ -19,27 +19,27 @@
   "maximum": "#2E7D5B",
   "center": "#D6B656",
   "minimum": "#A63A33",
-  "null": "#94A3B8",
+  "null": "#64748B",
   "textClasses": {
     "callout": {
       "fontSize": 28,
       "fontFace": "DIN",
-      "color": "#0B1324"
+      "color": "#FFFFFF"
     },
     "title": {
       "fontSize": 13,
       "fontFace": "Segoe UI Semilight",
-      "color": "#0B1324"
+      "color": "#FFFFFF"
     },
     "header": {
       "fontSize": 11,
       "fontFace": "Segoe UI Semilight",
-      "color": "#0B1324"
+      "color": "#E2E8F0"
     },
     "label": {
       "fontSize": 10,
       "fontFace": "Segoe UI Light",
-      "color": "#334155"
+      "color": "#94A3B8"
     }
   },
   "visualStyles": {
@@ -49,7 +49,7 @@
           {
             "color": {
               "solid": {
-                "color": "#F4F7FA"
+                "color": "#0E1930"
               }
             },
             "transparency": 0
@@ -60,7 +60,7 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#CBD5E1"
+                "color": "#1E3256"
               }
             },
             "radius": 6
@@ -71,7 +71,7 @@
             "show": true,
             "fontColor": {
               "solid": {
-                "color": "#0B1324"
+                "color": "#FFFFFF"
               }
             },
             "fontSize": 13
@@ -85,7 +85,7 @@
           {
             "color": {
               "solid": {
-                "color": "#0B1324"
+                "color": "#060B16"
               }
             },
             "transparency": 0
@@ -95,7 +95,7 @@
           {
             "color": {
               "solid": {
-                "color": "#070D19"
+                "color": "#040810"
               }
             }
           }
