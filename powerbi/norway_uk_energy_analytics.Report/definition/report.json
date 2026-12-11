@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "Underpins_Dark_Mode___North_Se3930045484059669.json",
+      "name": "Underpins_Dark_Mode___North_Se17326538277640702.json",
       "reportVersionAtImport": {
         "visual": "2.15.0",
         "report": "3.4.0",
@@ -65,9 +65,14 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "Underpins_Dark_Mode___North_Se3930045484059669.json",
-          "path": "Underpins_Dark_Mode___North_Se3930045484059669.json",
+          "name": "Underpins_Dark_Mode___North_Se17326538277640702.json",
+          "path": "Underpins_Dark_Mode___North_Se17326538277640702.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "underpins_logo5669870196655802.png",
+          "path": "underpins_logo5669870196655802.png",
+          "type": "Image"
         }
       ]
     }

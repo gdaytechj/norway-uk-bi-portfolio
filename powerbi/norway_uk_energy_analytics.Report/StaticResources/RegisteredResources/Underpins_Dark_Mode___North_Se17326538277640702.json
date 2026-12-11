@@ -495,7 +495,7 @@
   "textClasses": {
     "callout": {
       "fontSize": 28,
-      "fontFace": "DIN",
+      "fontFace": "Segoe UI Light",
       "color": "#FFFFFF"
     },
     "title": {
@@ -546,7 +546,8 @@
                 "color": "#FFFFFF"
               }
             },
-            "fontSize": 13
+            "fontSize": 13,
+            "fontFamily": "Segoe UI Semilight"
           }
         ]
       }

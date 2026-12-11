@@ -3,8 +3,8 @@
   "name": "64c7fc4612e4fac05480",
   "displayName": "Page 1",
   "displayOption": "FitToPage",
-  "height": 1080,
-  "width": 1920,
+  "height": 720,
+  "width": 1280,
   "objects": {
     "displayArea": [
       {
@@ -12,7 +12,7 @@
           "verticalAlignment": {
             "expr": {
               "Literal": {
-                "Value": "'Top'"
+                "Value": "'Middle'"
               }
             }
           }
