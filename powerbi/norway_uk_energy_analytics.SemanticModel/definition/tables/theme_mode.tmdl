@@ -1,0 +1,24 @@
+table theme_mode
+	lineageTag: a32c1d2d-07a4-4a67-9847-3632f40eff8f
+
+	column Mode
+		dataType: string
+		lineageTag: 7c692ad9-3d08-4ab8-9b8a-5933f84e68f9
+		summarizeBy: none
+		sourceColumn: Mode
+
+		annotation SummarizationSetBy = Automatic
+
+	partition theme_mode = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WckksylbwzU9JVYrViVbyyUzPKIFyYwE=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Mode = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Mode", type text}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

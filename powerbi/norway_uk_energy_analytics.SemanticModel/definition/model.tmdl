@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["warehouse dim_fuel_type","warehouse dim_timestamp","warehouse dim_country","warehouse fact_grid_generation","warehouse fact_interconnector_market","marts vw_nsl_interconnector_analytics","marts vw_uk_grid_rolling_metrics","marts vw_underpins_trading_exposure"]
+annotation PBI_QueryOrder = ["warehouse dim_fuel_type","warehouse dim_timestamp","warehouse dim_country","warehouse fact_grid_generation","warehouse fact_interconnector_market","marts vw_nsl_interconnector_analytics","marts vw_uk_grid_rolling_metrics","marts vw_underpins_trading_exposure","theme_mode","_measures"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -21,6 +21,8 @@ ref table 'warehouse fact_interconnector_market'
 ref table 'marts vw_nsl_interconnector_analytics'
 ref table 'marts vw_uk_grid_rolling_metrics'
 ref table 'marts vw_underpins_trading_exposure'
+ref table theme_mode
+ref table _measures
 
 ref cultureInfo en-AU
 

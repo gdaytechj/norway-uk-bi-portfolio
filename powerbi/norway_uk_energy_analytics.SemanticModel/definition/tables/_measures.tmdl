@@ -1,0 +1,30 @@
+table _measures
+	lineageTag: b2838000-0c8e-47a9-8dd0-3b8233ad6b2f
+
+	measure selected_theme = SELECTEDVALUE('theme_mode'[Mode], "Dark Mode")
+		lineageTag: a45a7cf6-5686-48af-8530-0c37b56fe469
+
+	measure theme_canvas_bg = IF([selected_theme] = "Dark Mode", "#050914", "#EFF4FA")
+		lineageTag: faed5e51-1d9c-43bc-9104-52ceb0a37f7d
+
+	measure theme_card_bg = IF([selected_theme] = "Dark Mode", "#0B1324", "#FFFFFF")
+		lineageTag: 9a272087-20c7-4f31-b479-713ad099eded
+
+	measure theme_border = IF([selected_theme] = "Dark Mode", "#1E3256", "#CBD5E1")
+		lineageTag: e049cd38-7cf8-41cb-92dd-bf3ead0f9c1f
+
+	measure theme_text_primary = IF([selected_theme] = "Dark Mode", "#FFFFFF", "#0B1324")
+		lineageTag: 75c86521-37b9-4400-908a-1ffd8a9a1690
+
+	partition _measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
