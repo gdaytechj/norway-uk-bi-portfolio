@@ -1,10 +1,49 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
   "name": "64c7fc4612e4fac05480",
-  "displayName": "Page 1",
+  "displayName": "1. Trading Desk & Margins",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "193a04e1b805cd2b46ae",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "theme_mode"
+              }
+            },
+            "Property": "Mode"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "090dbaafc8cdcad32f54",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "329b87dfd15b54ee255f",
+        "boundFilter": "193a04e1b805cd2b46ae",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "theme_mode"
+              }
+            },
+            "Property": "Mode"
+          }
+        }
+      }
+    ]
+  },
   "objects": {
     "displayArea": [
       {

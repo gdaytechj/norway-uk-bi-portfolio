@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "Fluent2-CY26SU11",
@@ -11,11 +11,11 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "Underpins_Dark_Mode___North_Se17326538277640702.json",
+      "name": "Underpins_Light_Mode___Ice_Sla38184429119362406.json",
       "reportVersionAtImport": {
-        "visual": "2.15.0",
-        "report": "3.4.0",
-        "page": "2.3.1"
+        "visual": "2.16.0",
+        "report": "3.5.0",
+        "page": "2.4.0"
       },
       "type": "RegisteredResources"
     }
@@ -65,8 +65,13 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "Underpins_Dark_Mode___North_Se17326538277640702.json",
-          "path": "Underpins_Dark_Mode___North_Se17326538277640702.json",
+          "name": "header_north_sea7646314268528672.png",
+          "path": "header_north_sea7646314268528672.png",
+          "type": "Image"
+        },
+        {
+          "name": "Underpins_Light_Mode___Ice_Sla38184429119362406.json",
+          "path": "Underpins_Light_Mode___Ice_Sla38184429119362406.json",
           "type": "CustomTheme"
         },
         {

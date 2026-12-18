@@ -1,7 +1,7 @@
 table _measures
 	lineageTag: b2838000-0c8e-47a9-8dd0-3b8233ad6b2f
 
-	measure selected_theme = SELECTEDVALUE('theme_mode'[Mode], "Dark Mode")
+	measure selected_theme = SELECTEDVALUE('theme_mode'[Mode], "Light Mode")
 		lineageTag: a45a7cf6-5686-48af-8530-0c37b56fe469
 
 	measure theme_canvas_bg = IF([selected_theme] = "Dark Mode", "#050914", "#EFF4FA")
@@ -15,6 +15,94 @@ table _measures
 
 	measure theme_text_primary = IF([selected_theme] = "Dark Mode", "#FFFFFF", "#0B1324")
 		lineageTag: 75c86521-37b9-4400-908a-1ffd8a9a1690
+
+	measure btn_theme_fill = ```
+			
+			IF(
+			    SELECTEDVALUE(theme_mode[Mode]) = "Dark Mode",
+			    "#0B1324",
+			    "#F8FAFC"
+			)
+			
+			```
+		lineageTag: 2fd95304-5cb9-4db7-8439-c79b25ba0ead
+
+	measure btn_theme_text = ```
+			
+			IF(
+			    SELECTEDVALUE(theme_mode[Mode]) = "Dark Mode",
+			    "#F8FAFC",
+			    "#0B1324"
+			)
+			
+			```
+		lineageTag: 11b7f4ac-3638-48d4-b6ed-de8a0bc75655
+
+	measure btn_theme_border = ```
+			
+			IF(
+			    SELECTEDVALUE(theme_mode[Mode]) = "Dark Mode",
+			    "#1E3256",
+			    "#CBD5E1"
+			)
+			
+			```
+		lineageTag: f4be166f-cf70-4224-8f86-e0bdea2844bd
+
+	measure net_trading_margin_gbp =
+			
+			SUM ( 'marts vw_underpins_trading_exposure'[net_trading_margin_gbp] )
+		formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+		lineageTag: c9dc65cf-13d7-4240-9016-7c4f4188f571
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure hedge_coverage_pct =
+			
+			DIVIDE (
+			    AVERAGE ( 'marts vw_underpins_trading_exposure'[hedge_coverage_pct] ),
+			    100
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 3c3c1fe5-0a72-497a-856d-e8c7b01cc867
+
+	measure nsl_utilization_pct =
+			
+			DIVIDE (
+			    AVERAGE ( 'marts vw_nsl_interconnector_analytics'[nsl_utilization_pct]),
+			    100
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d247aafe-c2f1-425d-ad01-1d0c7f4b7331
+
+	measure renewable_share_pct =
+			
+			DIVIDE (
+			    AVERAGE ( 'marts vw_uk_grid_rolling_metrics'[renewable_share_pct] ),
+			    100
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 4b30ba34-9faf-439a-ada9-bf63b19d2bb3
+
+	measure unhedged_spot_exposure_mwh = ```
+			
+			SUM ( 'marts vw_underpins_trading_exposure'[net_spot_exposure_mwh] )
+			
+			```
+		formatString: #,0" MWh"
+		lineageTag: ddb9d43f-03a0-430c-ada4-414444e17625
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure unhedged_spot_exposure_compact = ```
+			
+			[unhedged_spot_exposure_mwh]
+			
+			```
+		formatString: #,0.00
+		lineageTag: 4a8de761-3da7-4cbd-b0b7-a03832476f52
+
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	partition _measures = m
 		mode: import
