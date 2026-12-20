@@ -7,7 +7,7 @@
     "z": 11000,
     "height": 63,
     "width": 349,
-    "tabOrder": 11000
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "textbox",
@@ -21,7 +21,8 @@
                   {
                     "value": "Trading Desk & Margins",
                     "textStyle": {
-                      "fontSize": "20pt"
+                      "fontSize": "20pt",
+                      "color": "#5b7c99"
                     }
                   }
                 ]
@@ -32,7 +33,7 @@
                     "value": "Norway-UK Spot Exposure & North Sea Link (NSL) Risk",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#94a3b8"
+                      "color": "#c3ced9"
                     }
                   }
                 ]
