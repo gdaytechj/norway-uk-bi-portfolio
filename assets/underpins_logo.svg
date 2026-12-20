@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 555 110" width="555" height="110">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 110" width="110" height="110">
   <defs>
-    <!-- Primary Brushed Titanium Gradient (Preserved from original) -->
+    <!-- Primary Brushed Titanium Gradient -->
     <linearGradient id="titaniumOuter" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#F8FAFC" />
       <stop offset="28%" stop-color="#94A3B8" />
@@ -9,7 +9,7 @@
       <stop offset="100%" stop-color="#64748B" />
     </linearGradient>
 
-    <!-- Secondary Wave Ribbon Gradient for Overlapping Depth -->
+    <!-- Back Wave Ribbon Gradient -->
     <linearGradient id="titaniumWaveBack" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#64748B" />
       <stop offset="35%" stop-color="#475569" />
@@ -17,7 +17,7 @@
       <stop offset="100%" stop-color="#64748B" />
     </linearGradient>
 
-    <!-- Front Crest Highlight Gradient -->
+    <!-- Foreground Wave Crest Highlight -->
     <linearGradient id="titaniumWaveFront" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#CBD5E1" />
       <stop offset="35%" stop-color="#F8FAFC" />
@@ -25,68 +25,57 @@
       <stop offset="100%" stop-color="#E2E8F0" />
     </linearGradient>
 
-    <!-- Spherical Radial-Linear Titanium Sheen -->
+    <!-- Spherical Titanium Sheen -->
     <linearGradient id="titaniumSphere" x1="15%" y1="10%" x2="85%" y2="90%">
       <stop offset="0%" stop-color="#F8FAFC" />
       <stop offset="38%" stop-color="#CBD5E1" />
       <stop offset="72%" stop-color="#64748B" />
       <stop offset="100%" stop-color="#94A3B8" />
     </linearGradient>
-
-    <!-- Negative-Space Cutout Mask for Edge-to-Edge Lightning Bolt -->
-    <mask id="sphereBoltMask">
-      <rect width="555" height="110" fill="white" />
-      <!-- Sharp diagonal lightning bolt cutting cleanly across the sphere diameter -->
-      <polygon points="69,36 53,61 62,61 52,85 71,59 62,59" fill="black" />
-    </mask>
   </defs>
 
-  <!-- 1. Back Sine-Wave Ribbon Layer (Top of U) -->
-  <path d="M 16 20
-           C 32 20, 34 6, 48 6
-           C 62 6, 65 20, 79 20
-           C 91 20, 93 6, 106 6
-           V 23
-           C 93 23, 91 31, 79 31
-           C 65 31, 62 17, 48 17
-           C 34 17, 32 29, 16 29 Z"
+  <!-- 1. Back Sine-Wave Ribbon Layer -->
+  <path d="M 10 18
+           C 23 18, 28 7, 40 7
+           C 53 7, 58 21, 71 21
+           C 84 21, 88 7, 100 7
+           V 15
+           C 88 15, 84 28, 72 28
+           C 58 28, 53 16, 40 16
+           C 28 16, 23 29, 10 29 Z"
         fill="url(#titaniumWaveBack)" />
 
-  <!-- 2. Thick Brushed Titanium U-Body -->
-  <path d="M 16 27
-           C 29 27, 33 17, 39 15
-           V 56
-           A 22 22 0 0 0 83 56
-           V 26
-           C 91 24, 96 15, 106 14
-           V 56
-           A 45 45 0 0 1 16 56 Z"
+  <!-- 2. Thick Brushed Titanium U-Body (Well center: 55,58 | Inner R=22, Outer R=45) -->
+  <path d="M 10 28.5
+           C 21 28.5, 27 19.5, 33 17.5
+           V 58
+           A 22 22 0 0 0 77 58
+           V 25.5
+           C 85 23.5, 91 15.5, 100 14
+           V 58
+           A 45 45 0 0 1 10 58 Z"
         fill="url(#titaniumOuter)" />
 
   <!-- 3. Foreground Sine-Wave Ribbon Highlight -->
-  <path d="M 27 17
-           C 34 10, 40 6, 48 6
-           C 62 6, 65 24, 81 24
-           C 89 24, 95 19, 101 15
-           C 95 22, 88 29, 78 29
-           C 62 29, 60 12, 47 12
-           C 39 12, 33 15, 27 17 Z"
+  <path d="M 22 18
+           C 28 11, 33 7, 40 7
+           C 53 7, 58 22, 72 22
+           C 81 22, 88 17, 96 13
+           C 89 20, 81 28.5, 71 28.5
+           C 56 28.5, 52 13, 39 13
+           C 32 13, 27 15.5, 22 18 Z"
         fill="url(#titaniumWaveFront)" />
 
-  <!-- 4. Solid Titanium Sphere in Tight U-Well with Cutout Lightning Bolt -->
-  <circle cx="61" cy="60.5" r="18.5"
-          fill="url(#titaniumSphere)"
-          mask="url(#sphereBoltMask)" />
-
-  <!-- 5. Full-Height Typography Aligned Flush with Top (y=6) and Bottom (y=101) of U -->
-  <text x="122" y="64" fill="#FFFFFF"
-        font-family="Segoe UI Light, Segoe UI, Inter, Helvetica Neue, Arial, sans-serif"
-        font-weight="300" font-size="78" letter-spacing="3.2">
-    UNDERPINS
-  </text>
-  <text x="124" y="101" fill="#CBD5E1"
-        font-family="Segoe UI Semilight, Segoe UI, Inter, Helvetica Neue, Arial, sans-serif"
-        font-weight="350" font-size="25.5" letter-spacing="1.05" textLength="424" lengthAdjust="spacing">
-    CROSS-BORDER ENERGY TRADING
-  </text>
+  <!-- 4. Centered Titanium Sphere (55,58 | R=18.2 -> exact 3.8px gap) with Edge-to-Edge Cutout Bolt -->
+  <path d="M 55 39.8
+           A 18.2 18.2 0 1 0 55 76.2
+           A 18.2 18.2 0 1 0 55 39.8 Z
+           M 63.54 41.93
+           L 45.2 60.2
+           L 53.8 60.2
+           L 46.46 74.07
+           L 64.8 55.8
+           L 56.2 55.8 Z"
+        fill="url(#titaniumSphere)"
+        fill-rule="evenodd" />
 </svg>
