@@ -1,53 +1,58 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 110" width="110" height="110">
   <defs>
-    <!-- Primary Brushed Titanium Gradient -->
-    <linearGradient id="titaniumOuter" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F8FAFC" />
-      <stop offset="28%" stop-color="#94A3B8" />
-      <stop offset="55%" stop-color="#475569" />
-      <stop offset="82%" stop-color="#CBD5E1" />
-      <stop offset="100%" stop-color="#64748B" />
-    </linearGradient>
-
-    <!-- Back Wave Ribbon Gradient -->
-    <linearGradient id="titaniumWaveBack" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#64748B" />
-      <stop offset="35%" stop-color="#475569" />
-      <stop offset="70%" stop-color="#94A3B8" />
-      <stop offset="100%" stop-color="#64748B" />
-    </linearGradient>
-
-    <!-- Foreground Wave Crest Highlight -->
-    <linearGradient id="titaniumWaveFront" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#CBD5E1" />
-      <stop offset="35%" stop-color="#F8FAFC" />
-      <stop offset="65%" stop-color="#94A3B8" />
-      <stop offset="100%" stop-color="#E2E8F0" />
-    </linearGradient>
-
-    <!-- Spherical Titanium Sheen -->
-    <linearGradient id="titaniumSphere" x1="15%" y1="10%" x2="85%" y2="90%">
-      <stop offset="0%" stop-color="#F8FAFC" />
-      <stop offset="38%" stop-color="#CBD5E1" />
-      <stop offset="72%" stop-color="#64748B" />
+    <!-- 1. U-Body Brushed Metallic Shimmer (Matched to image_qu5Srl.png: bright vertical center band + symmetrical side reflections) -->
+    <linearGradient id="titaniumOuter" x1="8%" y1="15%" x2="92%" y2="85%">
+      <stop offset="0%" stop-color="#94A3B8" />
+      <stop offset="16%" stop-color="#E2E8F0" />
+      <stop offset="30%" stop-color="#64748B" />
+      <stop offset="50%" stop-color="#F1F5F9" />
+      <stop offset="70%" stop-color="#64748B" />
+      <stop offset="84%" stop-color="#CBD5E1" />
       <stop offset="100%" stop-color="#94A3B8" />
     </linearGradient>
+
+    <!-- 2. Back Wave Ribbon Gradient (Deep slate-blue shadow in trough, muted steel at left & right peaks) -->
+    <linearGradient id="titaniumWaveBack" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#64748B" />
+      <stop offset="28%" stop-color="#475569" />
+      <stop offset="52%" stop-color="#334155" />
+      <stop offset="74%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#78889C" />
+    </linearGradient>
+
+    <!-- 3. Foreground Wave Ribbon Gradient (Smooth silver-slate sweep merging seamlessly into the right U arm) -->
+    <linearGradient id="titaniumWaveFront" x1="0%" y1="20%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#64748B" />
+      <stop offset="22%" stop-color="#CBD5E1" />
+      <stop offset="40%" stop-color="#E2E8F0" />
+      <stop offset="65%" stop-color="#94A3B8" />
+      <stop offset="86%" stop-color="#CBD5E1" />
+      <stop offset="100%" stop-color="#94A3B8" />
+    </linearGradient>
+
+    <!-- 4. Spherical Titanium Sheen (Soft top-left diffuse highlight fading to slate bottom-right) -->
+    <radialGradient id="titaniumSphere" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#E2E8F0" />
+      <stop offset="45%" stop-color="#CBD5E1" />
+      <stop offset="80%" stop-color="#78889C" />
+      <stop offset="100%" stop-color="#64748B" />
+    </radialGradient>
   </defs>
 
-  <!-- 1. Back Sine-Wave Ribbon Layer -->
-  <path d="M 10 18
-           C 23 18, 28 7, 40 7
+  <!-- 1. Back Sine-Wave Ribbon Layer (Visible in upper-left crest and upper-right trough) -->
+  <path d="M 10 18.5
+           C 23 18.5, 28 7, 40 7
            C 53 7, 58 21, 71 21
            C 84 21, 88 7, 100 7
            V 15
-           C 88 15, 84 28, 72 28
-           C 58 28, 53 16, 40 16
-           C 28 16, 23 29, 10 29 Z"
+           C 88 15, 84 28.5, 72 28.5
+           C 58 28.5, 53 16, 40 16
+           C 28 16, 23 29.5, 10 29.5 Z"
         fill="url(#titaniumWaveBack)" />
 
   <!-- 2. Thick Brushed Titanium U-Body (Well center: 55,58 | Inner R=22, Outer R=45) -->
-  <path d="M 10 28.5
-           C 21 28.5, 27 19.5, 33 17.5
+  <path d="M 10 29
+           C 21 29, 27 19.5, 33 17.5
            V 58
            A 22 22 0 0 0 77 58
            V 25.5
@@ -56,14 +61,15 @@
            A 45 45 0 0 1 10 58 Z"
         fill="url(#titaniumOuter)" />
 
-  <!-- 3. Foreground Sine-Wave Ribbon Highlight -->
-  <path d="M 22 18
-           C 28 11, 33 7, 40 7
-           C 53 7, 58 22, 72 22
-           C 81 22, 88 17, 96 13
-           C 89 20, 81 28.5, 71 28.5
-           C 56 28.5, 52 13, 39 13
-           C 32 13, 27 15.5, 22 18 Z"
+  <!-- 3. Foreground Sine-Wave Ribbon (Sweeps smoothly from left crest all the way to the right arm edge) -->
+  <path d="M 18 22
+           C 25 12, 32 7, 40 7
+           C 53 7, 58 22.5, 72 22.5
+           C 82 22.5, 90 15.5, 100 14
+           V 15.5
+           C 91 21, 82 29, 71 29
+           C 56 29, 52 13, 39 13
+           C 30 13, 24 17.5, 18 22 Z"
         fill="url(#titaniumWaveFront)" />
 
   <!-- 4. Centered Titanium Sphere (55,58 | R=18.2 -> exact 3.8px gap) with Edge-to-Edge Cutout Bolt -->
@@ -79,3 +85,4 @@
         fill="url(#titaniumSphere)"
         fill-rule="evenodd" />
 </svg>
+
