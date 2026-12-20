@@ -1,12 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
-  "name": "23da1435ad6e74ecce2e",
+  "name": "cd0b7657d77ce8587b44",
   "position": {
-    "x": 10,
+    "x": 0,
     "y": 0,
     "z": 11000,
-    "height": 84.166666666666671,
-    "width": 309.16666666666669,
+    "height": 84,
+    "width": 107.33333333333333,
     "tabOrder": 11000
   },
   "visual": {
@@ -20,7 +20,7 @@
                 "name": {
                   "expr": {
                     "Literal": {
-                      "Value": "'underpins_logo.svg'"
+                      "Value": "'underpins_logo.png'"
                     }
                   }
                 },
@@ -29,7 +29,7 @@
                     "ResourcePackageItem": {
                       "PackageName": "RegisteredResources",
                       "PackageType": 1,
-                      "ItemName": "underpins_logo019953456880366427.svg"
+                      "ItemName": "underpins_logo7631305488812065.png"
                     }
                   }
                 },

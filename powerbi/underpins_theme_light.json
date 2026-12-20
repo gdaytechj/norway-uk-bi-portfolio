@@ -2,13 +2,13 @@
   "name": "Underpins Light Mode — Ice Slate & North Sea Navy",
   "dataColors": [
     "#5B7C99",
-    "#7C98B3",
+    "#C3CED9",
     "#3B5984",
-    "#94A3B8",
+    "#7C98B3",
     "#4A6FA5",
-    "#64748B",
+    "#94A3B8",
     "#2B4C7E",
-    "#CBD5E1",
+    "#64748B",
     "#3599B8",
     "#DFBFBF",
     "#4AC5BB",
@@ -86,7 +86,7 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#CBD5E1"
+                "color": "#C3CED9"
               }
             },
             "radius": 8
