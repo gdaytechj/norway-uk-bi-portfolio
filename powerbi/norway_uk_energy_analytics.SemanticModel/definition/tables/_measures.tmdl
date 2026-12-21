@@ -1,9 +1,6 @@
 table _measures
 	lineageTag: b2838000-0c8e-47a9-8dd0-3b8233ad6b2f
 
-	measure selected_theme = SELECTEDVALUE('theme_mode'[Mode], "Light Mode")
-		lineageTag: a45a7cf6-5686-48af-8530-0c37b56fe469
-
 	measure theme_canvas_bg = IF([selected_theme] = "Dark Mode", "#050914", "#EFF4FA")
 		lineageTag: faed5e51-1d9c-43bc-9104-52ceb0a37f7d
 
@@ -103,6 +100,248 @@ table _measures
 		lineageTag: 4a8de761-3da7-4cbd-b0b7-a03832476f52
 
 		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure selected_theme = ```
+			SELECTEDVALUE(theme_mode[Mode], "Light")
+			
+			```
+		lineageTag: 278d2f6d-f2e3-4363-81e3-275591cab88e
+
+	measure use_anomaly_point_mwh = ```
+			
+			VAR current_ts = SELECTEDVALUE('warehouse dim_timestamp'[ts_utc])
+			VAR current_use = [unhedged_spot_exposure_mwh]
+			VAR local_window = 
+			    FILTER(
+			        ALLSELECTED('warehouse dim_timestamp'[ts_utc]),
+			        'warehouse dim_timestamp'[ts_utc] >= current_ts - TIME(1, 0, 0) &&
+			        'warehouse dim_timestamp'[ts_utc] <= current_ts + TIME(1, 0, 0)
+			    )
+			VAR local_mean = AVERAGEX(local_window, [unhedged_spot_exposure_mwh])
+			VAR local_std = STDEVX.P(local_window, [unhedged_spot_exposure_mwh])
+			RETURN
+			IF(
+			    NOT ISBLANK(current_use) && local_std > 0 && local_std < 8 && ABS(current_use - local_mean) > 1.65 * local_std,
+			    current_use,
+			    BLANK()
+			)
+			
+			```
+		lineageTag: b5f5eca7-645a-454c-a69a-cda76118b070
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure use_expected_upper_mwh = ```
+			
+			VAR current_ts = SELECTEDVALUE('warehouse dim_timestamp'[ts_utc])
+			VAR current_use = [unhedged_spot_exposure_mwh]
+			VAR local_window = 
+			    FILTER(
+			        ALLSELECTED('warehouse dim_timestamp'[ts_utc]),
+			        'warehouse dim_timestamp'[ts_utc] >= current_ts - TIME(1, 0, 0) &&
+			        'warehouse dim_timestamp'[ts_utc] <= current_ts + TIME(1, 0, 0)
+			    )
+			VAR local_mean = AVERAGEX(local_window, [unhedged_spot_exposure_mwh])
+			VAR local_std = STDEVX.P(local_window, [unhedged_spot_exposure_mwh])
+			RETURN
+			IF(NOT ISBLANK(current_use), local_mean + (1.5 * local_std), BLANK())
+			
+			```
+		lineageTag: b415435c-83c2-49b4-9d58-5ae7180a7728
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure use_expected_lower_mwh = ```
+			
+			VAR current_ts = SELECTEDVALUE('warehouse dim_timestamp'[ts_utc])
+			VAR current_use = [unhedged_spot_exposure_mwh]
+			VAR local_window = 
+			    FILTER(
+			        ALLSELECTED('warehouse dim_timestamp'[ts_utc]),
+			        'warehouse dim_timestamp'[ts_utc] >= current_ts - TIME(1, 0, 0) &&
+			        'warehouse dim_timestamp'[ts_utc] <= current_ts + TIME(1, 0, 0)
+			    )
+			VAR local_mean = AVERAGEX(local_window, [unhedged_spot_exposure_mwh])
+			VAR local_std = STDEVX.P(local_window, [unhedged_spot_exposure_mwh])
+			RETURN
+			IF(NOT ISBLANK(current_use), local_mean - (1.5 * local_std), BLANK())
+			
+			```
+		lineageTag: 7552b1d1-edc8-4b70-a5a0-bebe08b1d7cf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure sparkline_margin_svg = ```
+			
+			VAR svg_ns = "http://" & "www.w3.org" & "/2000/svg"
+			VAR tbl = 
+			    ADDCOLUMNS(
+			        SUMMARIZE(ALLSELECTED('warehouse dim_timestamp'), 'warehouse dim_timestamp'[date_utc]),
+			        "@val", CALCULATE([net_trading_margin_gbp])
+			    )
+			VAR tbl_clean = FILTER(tbl, NOT ISBLANK([@val]))
+			VAR min_x = MINX(tbl_clean, 'warehouse dim_timestamp'[date_utc])
+			VAR max_x = MAXX(tbl_clean, 'warehouse dim_timestamp'[date_utc])
+			VAR min_y = MINX(tbl_clean, [@val])
+			VAR max_y = MAXX(tbl_clean, [@val])
+			VAR span_x = MAX(1, DATEDIFF(min_x, max_x, DAY))
+			VAR span_y = IF(max_y = min_y, 1, max_y - min_y)
+			VAR first_val = MAXX(FILTER(tbl_clean, 'warehouse dim_timestamp'[date_utc] = min_x), [@val])
+			VAR last_val = MAXX(FILTER(tbl_clean, 'warehouse dim_timestamp'[date_utc] = max_x), [@val])
+			VAR stroke_hex = IF(last_val >= first_val, "%232E7D5B", "%23A63A33")
+			VAR pts = 
+			    CONCATENATEX(
+			        tbl_clean,
+			        VAR x = ROUND(4 + 102 * DIVIDE(DATEDIFF(min_x, 'warehouse dim_timestamp'[date_utc], DAY), span_x), 1)
+			        VAR y = ROUND(29 - 22 * DIVIDE([@val] - min_y, span_y), 1)
+			        RETURN x & "," & y,
+			        " ",
+			        'warehouse dim_timestamp'[date_utc], ASC
+			    )
+			VAR last_y = ROUND(29 - 22 * DIVIDE(last_val - min_y, span_y), 1)
+			RETURN
+			IF(
+			    COUNTROWS(tbl_clean) < 2,
+			    BLANK(),
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='" & svg_ns & "' viewBox='0 0 115 34'>" &
+			    "<polyline fill='none' stroke='" & stroke_hex & "' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' points='" & pts & "'/>" &
+			    "<circle cx='106' cy='" & last_y & "' r='3.8' fill='" & stroke_hex & "'/>" &
+			    "</svg>"
+			)
+			
+			```
+		lineageTag: 99879176-ed5e-43ad-b82b-4eaa2eec63f5
+		dataCategory: ImageUrl
+
+	measure sparkline_hedge_svg = ```
+			
+			VAR svg_ns = "http://" & "www.w3.org" & "/2000/svg"
+			VAR tbl = 
+			    ADDCOLUMNS(
+			        SUMMARIZE(ALLSELECTED('warehouse dim_timestamp'), 'warehouse dim_timestamp'[date_utc]),
+			        "@val", CALCULATE([hedge_coverage_pct])
+			    )
+			VAR tbl_clean = FILTER(tbl, NOT ISBLANK([@val]))
+			VAR min_x = MINX(tbl_clean, 'warehouse dim_timestamp'[date_utc])
+			VAR max_x = MAXX(tbl_clean, 'warehouse dim_timestamp'[date_utc])
+			VAR min_y = MINX(tbl_clean, [@val])
+			VAR max_y = MAXX(tbl_clean, [@val])
+			VAR span_x = MAX(1, DATEDIFF(min_x, max_x, DAY))
+			VAR span_y = IF(max_y = min_y, 1, max_y - min_y)
+			VAR first_val = MAXX(FILTER(tbl_clean, 'warehouse dim_timestamp'[date_utc] = min_x), [@val])
+			VAR last_val = MAXX(FILTER(tbl_clean, 'warehouse dim_timestamp'[date_utc] = max_x), [@val])
+			VAR stroke_hex = IF(last_val >= first_val, "%232E7D5B", "%23A63A33")
+			VAR pts = 
+			    CONCATENATEX(
+			        tbl_clean,
+			        VAR x = ROUND(4 + 102 * DIVIDE(DATEDIFF(min_x, 'warehouse dim_timestamp'[date_utc], DAY), span_x), 1)
+			        VAR y = ROUND(29 - 22 * DIVIDE([@val] - min_y, span_y), 1)
+			        RETURN x & "," & y,
+			        " ",
+			        'warehouse dim_timestamp'[date_utc], ASC
+			    )
+			VAR last_y = ROUND(29 - 22 * DIVIDE(last_val - min_y, span_y), 1)
+			RETURN
+			IF(
+			    COUNTROWS(tbl_clean) < 2,
+			    BLANK(),
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='" & svg_ns & "' viewBox='0 0 115 34'>" &
+			    "<polyline fill='none' stroke='" & stroke_hex & "' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' points='" & pts & "'/>" &
+			    "<circle cx='106' cy='" & last_y & "' r='3.8' fill='" & stroke_hex & "'/>" &
+			    "</svg>"
+			)
+			
+			```
+		lineageTag: f1b5b569-9f56-4613-9ab0-601290bd384a
+		dataCategory: ImageUrl
+
+	measure sparkline_use_svg = ```
+			
+			VAR svg_ns = "http://" & "www.w3.org" & "/2000/svg"
+			VAR tbl = 
+			    ADDCOLUMNS(
+			        SUMMARIZE(ALLSELECTED('warehouse dim_timestamp'), 'warehouse dim_timestamp'[date_utc]),
+			        "@val", CALCULATE([unhedged_spot_exposure_mwh])
+			    )
+			VAR tbl_clean = FILTER(tbl, NOT ISBLANK([@val]))
+			VAR min_x = MINX(tbl_clean, 'warehouse dim_timestamp'[date_utc])
+			VAR max_x = MAXX(tbl_clean, 'warehouse dim_timestamp'[date_utc])
+			VAR min_y = MINX(tbl_clean, [@val])
+			VAR max_y = MAXX(tbl_clean, [@val])
+			VAR span_x = MAX(1, DATEDIFF(min_x, max_x, DAY))
+			VAR span_y = IF(max_y = min_y, 1, max_y - min_y)
+			VAR first_val = MAXX(FILTER(tbl_clean, 'warehouse dim_timestamp'[date_utc] = min_x), [@val])
+			VAR last_val = MAXX(FILTER(tbl_clean, 'warehouse dim_timestamp'[date_utc] = max_x), [@val])
+			VAR stroke_hex = IF(last_val <= first_val, "%232E7D5B", "%23A63A33")
+			VAR pts = 
+			    CONCATENATEX(
+			        tbl_clean,
+			        VAR x = ROUND(4 + 102 * DIVIDE(DATEDIFF(min_x, 'warehouse dim_timestamp'[date_utc], DAY), span_x), 1)
+			        VAR y = ROUND(29 - 22 * DIVIDE([@val] - min_y, span_y), 1)
+			        RETURN x & "," & y,
+			        " ",
+			        'warehouse dim_timestamp'[date_utc], ASC
+			    )
+			VAR last_y = ROUND(29 - 22 * DIVIDE(last_val - min_y, span_y), 1)
+			RETURN
+			IF(
+			    COUNTROWS(tbl_clean) < 2,
+			    BLANK(),
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='" & svg_ns & "' viewBox='0 0 115 34'>" &
+			    "<polyline fill='none' stroke='" & stroke_hex & "' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' points='" & pts & "'/>" &
+			    "<circle cx='106' cy='" & last_y & "' r='3.8' fill='" & stroke_hex & "'/>" &
+			    "</svg>"
+			)
+			
+			```
+		lineageTag: b7ef6dc7-3c6c-44a1-add1-6a2e8526c400
+		dataCategory: ImageUrl
+
+	measure sparkline_nsl_svg = ```
+			
+			VAR svg_ns = "http://" & "www.w3.org" & "/2000/svg"
+			VAR tbl = 
+			    ADDCOLUMNS(
+			        SUMMARIZE(ALLSELECTED('warehouse dim_timestamp'), 'warehouse dim_timestamp'[date_utc]),
+			        "@val", CALCULATE([nsl_utilization_pct])
+			    )
+			VAR tbl_clean = FILTER(tbl, NOT ISBLANK([@val]))
+			VAR min_x = MINX(tbl_clean, 'warehouse dim_timestamp'[date_utc])
+			VAR max_x = MAXX(tbl_clean, 'warehouse dim_timestamp'[date_utc])
+			VAR min_y = MINX(tbl_clean, [@val])
+			VAR max_y = MAXX(tbl_clean, [@val])
+			VAR span_x = MAX(1, DATEDIFF(min_x, max_x, DAY))
+			VAR span_y = IF(max_y = min_y, 1, max_y - min_y)
+			VAR first_val = MAXX(FILTER(tbl_clean, 'warehouse dim_timestamp'[date_utc] = min_x), [@val])
+			VAR last_val = MAXX(FILTER(tbl_clean, 'warehouse dim_timestamp'[date_utc] = max_x), [@val])
+			VAR stroke_hex = IF(last_val >= first_val, "%232E7D5B", "%23A63A33")
+			VAR pts = 
+			    CONCATENATEX(
+			        tbl_clean,
+			        VAR x = ROUND(4 + 102 * DIVIDE(DATEDIFF(min_x, 'warehouse dim_timestamp'[date_utc], DAY), span_x), 1)
+			        VAR y = ROUND(29 - 22 * DIVIDE([@val] - min_y, span_y), 1)
+			        RETURN x & "," & y,
+			        " ",
+			        'warehouse dim_timestamp'[date_utc], ASC
+			    )
+			VAR last_y = ROUND(29 - 22 * DIVIDE(last_val - min_y, span_y), 1)
+			RETURN
+			IF(
+			    COUNTROWS(tbl_clean) < 2,
+			    BLANK(),
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='" & svg_ns & "' viewBox='0 0 115 34'>" &
+			    "<polyline fill='none' stroke='" & stroke_hex & "' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' points='" & pts & "'/>" &
+			    "<circle cx='106' cy='" & last_y & "' r='3.8' fill='" & stroke_hex & "'/>" &
+			    "</svg>"
+			)
+			
+			```
+		lineageTag: e5d34434-9001-41e0-941e-bab5974b8bc7
+		dataCategory: ImageUrl
 
 	partition _measures = m
 		mode: import

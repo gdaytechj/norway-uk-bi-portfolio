@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "Underpins_Light_Mode___Ice_Sla38184429119362406.json",
+      "name": "Underpins_Light_Mode___Ice_Sla6806588682576596.json",
       "reportVersionAtImport": {
         "visual": "2.16.0",
         "report": "3.5.0",
@@ -70,8 +70,8 @@
           "type": "Image"
         },
         {
-          "name": "Underpins_Light_Mode___Ice_Sla38184429119362406.json",
-          "path": "Underpins_Light_Mode___Ice_Sla38184429119362406.json",
+          "name": "Underpins_Light_Mode___Ice_Sla6806588682576596.json",
+          "path": "Underpins_Light_Mode___Ice_Sla6806588682576596.json",
           "type": "CustomTheme"
         },
         {

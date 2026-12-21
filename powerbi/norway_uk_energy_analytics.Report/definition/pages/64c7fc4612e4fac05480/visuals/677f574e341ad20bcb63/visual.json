@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "677f574e341ad20bcb63",
   "position": {
-    "x": 335,
-    "y": 13,
+    "x": 295.38983170572345,
+    "y": 9.7649531142387911,
     "z": 10000,
-    "height": 63,
-    "width": 349,
+    "height": 43.942289014074561,
+    "width": 349.09707383403679,
     "tabOrder": 9000
   },
   "visual": {
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Trading Desk & Margins",
+                    "value": "Trading Desk & Margin Overview",
                     "textStyle": {
-                      "fontSize": "20pt",
-                      "color": "#5b7c99"
+                      "fontSize": "14pt",
+                      "color": "#c3ced9"
                     }
                   }
                 ]
@@ -30,10 +30,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "Norway-UK Spot Exposure & North Sea Link (NSL) Risk",
+                    "value": "UK-Norway exposure & North Sea Link (NSL) desk monitor",
                     "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#c3ced9"
+                      "color": "#a8bdcf"
                     }
                   }
                 ]

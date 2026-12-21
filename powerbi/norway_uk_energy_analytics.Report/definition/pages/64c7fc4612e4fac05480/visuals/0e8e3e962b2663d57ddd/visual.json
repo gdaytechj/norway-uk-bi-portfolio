@@ -3,10 +3,10 @@
   "name": "0e8e3e962b2663d57ddd",
   "position": {
     "x": 20,
-    "y": 229.16666666666669,
+    "y": 229.09090909090907,
     "z": 7000,
-    "height": 471,
-    "width": 800,
+    "height": 470,
+    "width": 799.99999999999989,
     "tabOrder": 6000
   },
   "visual": {
@@ -47,6 +47,20 @@
               },
               "queryRef": "_measures.unhedged_spot_exposure_mwh",
               "nativeQueryRef": "unhedged_spot_exposure_mwh"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "use_anomaly_point_mwh"
+                }
+              },
+              "queryRef": "_measures.use_anomaly_point_mwh",
+              "nativeQueryRef": "use_anomaly_point_mwh"
             }
           ]
         }
@@ -71,94 +85,6 @@
       }
     },
     "objects": {
-      "anomalyDetection": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "displayName": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Find anomalies 1'"
-                }
-              }
-            },
-            "transform": {
-              "algorithm": "SampleAndDetectAnomaly",
-              "parameters": [
-                {
-                  "Literal": {
-                    "Value": "0.7D"
-                  },
-                  "Name": "Sensitivity"
-                },
-                {
-                  "Literal": {
-                    "Value": "3500L"
-                  },
-                  "Name": "SampleSizePerSeries"
-                }
-              ]
-            },
-            "explainBy": {
-              "exprs": [],
-              "kind": "ExprList"
-            },
-            "markerColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#A63A33'"
-                    }
-                  }
-                }
-              }
-            },
-            "markerTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "markerShapeSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "confidenceBandColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#7C98B3'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "70D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_measures.unhedged_spot_exposure_mwh",
-            "id": "1"
-          }
-        }
-      ],
       "labels": [
         {
           "properties": {
@@ -190,6 +116,13 @@
                   }
                 }
               }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scalar'"
+                }
+              }
             }
           }
         }
@@ -213,6 +146,141 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "error": [
+        {
+          "properties": {
+            "enabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "barShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "shadeShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_measures.unhedged_spot_exposure_mwh"
+          }
+        },
+        {
+          "properties": {
+            "errorRange": {
+              "kind": "ErrorRange",
+              "explicit": {
+                "isRelative": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                },
+                "lowerBound": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_measures"
+                        }
+                      },
+                      "Property": "use_expected_lower_mwh"
+                    }
+                  }
+                },
+                "upperBound": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_measures"
+                        }
+                      },
+                      "Property": "use_expected_upper_mwh"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_measures.unhedged_spot_exposure_mwh",
+            "highlightMatching": 1
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "markerSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "markerColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#A63A33'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_measures.use_anomaly_point_mwh"
           }
         }
       ]
@@ -355,7 +423,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#5B7C99'"
+                      "Value": "'#0B1324'"
                     }
                   }
                 }
